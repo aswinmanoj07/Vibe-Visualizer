@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Context Visualizer</title>
+    <link rel="stylesheet" href="styles/style.css">
+
+    <script type="importmap">
+        { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+    </script>
+</head>
+
+<body>
+
+    <div id="ai-badge">
+        <div class="dot"></div>
+        <span id="ai-status-text">AI Offline</span>
+    </div>
+
+    <header>
+        <div class="subtitle">Detected Topic</div>
+        <h1 id="top">---</h1>
+    </header>
+
+    <main>
+        <div id="loader">✨ Finding Visuals...</div>
+        <div id="canvas-container"></div>
+        <img id="img-fallback" src="" alt="Visual Fallback">
+    </main>
+
+    <div class="controls-area">
+        <div id="transcript-box">Ready to listen...</div>
+        <button id="btn" onclick="toggleMic()">
+            <span id="icon">🎙️</span> <span id="btn-text">Start</span>
+        </button>
+    </div>
+
+    <div id="debug-log"></div>
+
+    <script src="./env.js"></script>
+    <script type="module" src="scripts/script.js"></script>
+</body>
+
+</html>

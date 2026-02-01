@@ -1,0 +1,37 @@
+:root { --bg: #0f172a; --surface: #1e293b; --primary: #3b82f6; --text: #f8fafc; --accent: #38bdf8; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+/* Layout */
+header { padding: 20px; text-align: center; z-index: 10; pointer-events: none; }
+h1 { margin: 0; font-size: 2.5rem; font-weight: 800; background: linear-gradient(to right, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; text-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+.subtitle { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.6; margin-bottom: 5px; }
+
+/* AI Status Badge */
+#ai-badge { position: fixed; top: 20px; left: 20px; z-index: 100; display: flex; align-items: center; gap: 8px; background: rgba(15, 23, 42, 0.6); padding: 8px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(4px); font-size: 0.75rem; font-weight: 600; color: #94a3b8; transition: all 0.3s ease; }
+#ai-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; box-shadow: 0 0 5px rgba(0,0,0,0.2); transition: all 0.3s ease; }
+#ai-badge.loading { color: #facc15; border-color: rgba(250, 204, 21, 0.3); }
+#ai-badge.loading .dot { background: #facc15; box-shadow: 0 0 10px #facc15; animation: pulse 1s infinite; }
+#ai-badge.ready { color: #4ade80; border-color: rgba(74, 222, 128, 0.3); }
+#ai-badge.ready .dot { background: #4ade80; box-shadow: 0 0 10px #4ade80; }
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+/* Main Canvas Area */
+main { flex: 1; position: relative; display: flex; justify-content: center; align-items: center; width: 100%; }
+#canvas-container { width: 100%; height: 100%; position: absolute; top: 0; left: 0; transition: opacity 0.5s ease; opacity: 0; }
+#canvas-container.active { opacity: 1; }
+canvas { display: block; width: 100% !important; height: 100% !important; outline: none; }
+
+/* Overlays */
+#img-fallback { width: 100%; height: 100%; object-fit: contain; position: absolute; display: none; z-index: 1; pointer-events: none; transition: opacity 0.5s ease; }
+#loader { position: absolute; font-weight: 600; font-size: 1.2rem; display: none; z-index: 20; background: rgba(15, 23, 42, 0.8); padding: 10px 20px; border-radius: 20px; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); }
+
+/* Bottom Controls */
+.controls-area { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 15px; align-items: center; background: rgba(30, 41, 59, 0.9); padding: 10px 15px 10px 25px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5); z-index: 50; width: max-content; max-width: 90%; }
+
+#transcript-box { font-family: monospace; font-size: 0.9rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; min-width: 150px; text-align: right; }
+
+button { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 30px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+button:hover { background: #2563eb; transform: scale(1.05); }
+button.active { background: #ef4444; }
+
+#debug-log { position: fixed; bottom: 0; right: 0; width: 300px; max-height: 100px; overflow-y: auto; background: rgba(0,0,0,0.8); font-size: 10px; padding: 5px; display: none; z-index: 100; font-family: monospace; }
